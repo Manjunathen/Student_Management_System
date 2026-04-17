@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentMS - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .login-brand .brand-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 28px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .login-brand h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-brand p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form select {
+            width: 100%;
+            background-color: #0b0c10;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            padding: 12px 14px;
+            border-radius: 6px;
+            outline: none;
+            font-family: var(--font-family);
+            font-size: 13px;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .login-form select:focus {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .password-input-wrap {
+            position: relative;
+        }
+
+        .password-input-wrap i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-color-hover);
+        }
+
+        .forgot-pass {
+            display: block;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 24px;
+            text-decoration: none;
+        }
+
+        .forgot-pass:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>StudentMS</h2>
+            <p>Enter your RegNo and Password to access the panel.</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label>ROLE</label>
+                <select id="loginRole" required>
+                    <option value="Staff">Staff</option>
+                    <option value="Student">Student</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>REGISTER NUMBER</label>
+                <input type="text" id="loginRegNo" placeholder="Enter RegNo..." required>
+            </div>
+
+            <div class="form-group">
+                <label>PASSWORD</label>
+                <div class="password-input-wrap">
+                    <input type="password" id="loginPassword" placeholder="Enter password..." required>
+                    <i class="fa-solid fa-eye-slash" id="togglePasswordBtn"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">LOG IN</button>
+            <a href="#" class="forgot-pass">Forgot your password?</a>
+        </form>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

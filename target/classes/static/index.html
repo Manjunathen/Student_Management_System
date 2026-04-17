@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentMS Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>StudentMS</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active" id="nav-dashboard"><a href="#" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li id="nav-students"><a href="#" class="nav-link"><i class="fa-solid fa-users"></i> Students</a></li>
+                <li id="nav-reports"><a href="#" class="nav-link"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+                <li id="nav-messages"><a href="#" class="nav-link"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li id="nav-announcements"><a href="#" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                <li id="nav-attendance"><a href="#" class="nav-link"><i class="fa-solid fa-check-to-slot"></i> Attendance</a></li>
+                <li id="nav-settings"><a href="#" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            <div class="user-profile">
+                <div class="avatar">AU</div>
+                <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section" style="display: none;">
+            <div class="stats-card">
+                <div class="stats-brand">
+                    <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h2>StudentMS</h2>
+                </div>
+                <div class="stats-data">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">TOTAL</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statGpa">0.00</div>
+                        <div class="stat-label">AVG GPA</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statMajors">0</div>
+                        <div class="stat-label">MAJORS</div>
+                    </div>
+                </div>
+            </div>
+            <!-- The table will be moved here by JS when in dashboard mode, or we just duplicate the top bar and table. 
+                 Since the screenshot for Dashboard shows the list below the stats, we will just place the stats-card above the table and toggle its visibility. -->
+        </section>
+
+        <!-- STUDENTS/DASHBOARD SHARED CONTENT -->
+        <!-- We will put the stats card inside the main area, and just show/hide it based on if we are in Dashboard or Students. -->
+
+        <!-- REPORTS VIEW -->
+        <section id="view-reports" class="view-section" style="display: none;">
+            <div class="settings-card" style="max-width: 1000px; margin-top: 0;">
+                <h2>Academic Performance Report</h2>
+                <p class="settings-desc">Live comparison of individual student GPA against the overall class average.</p>
+                
+                <div class="table-container" style="margin-top: 24px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>REG. NO.</th>
+                                <th>STUDENT NAME</th>
+                                <th>GPA</th>
+                                <th>STANDING</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="view-section" style="display: none;">
+            <div class="settings-card">
+                <h2>Export Student Report</h2>
+                <p class="settings-desc">Generate and download a comprehensive Excel (CSV) report containing all student records, GPAs, and demographic information.</p>
+                
+                <div class="settings-action-row">
+                    <div class="settings-action-text">
+                        <h3>Download Excel Report</h3>
+                        <p>Export all tabular records to a secure <code>.csv</code> file compatible with MS Excel.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btnExportCsv"><i class="fa-solid fa-file-excel"></i> Download Report</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS VIEW -->
+        <section id="view-announcements" class="view-section" style="display: none;">
+            <div class="settings-card" style="max-width: 1000px; margin-top: 0;">
+                <h2>Announcements</h2>
+                <p class="settings-desc">Manage announcements visible to all students.</p>
+                
+                <div class="settings-action-row" style="flex-direction: column; align-items: flex-start; gap: 16px;">
+                    <h3>Create New Announcement</h3>
+                    <form id="announcementForm" style="width: 100%;">
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label>TITLE</label>
+                            <input type="text" id="annTitle" placeholder="Announcement Title" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: #0b0c10; color: white;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label>CONTENT</label>
+                            <textarea id="annContent" placeholder="Announcement Details" required rows="4" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: #0b0c10; color: white; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Post Announcement</button>
+                    </form>
+                </div>
+                
+                <h3 style="margin-top: 32px; margin-bottom: 16px;">Previous Announcements</h3>
+                <div id="announcementListStaff" style="display: flex; flex-direction: column; gap: 16px;">
+                    <!-- Announcements loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE VIEW -->
+        <section id="view-attendance" class="view-section" style="display: none;">
+            <div class="settings-card" style="max-width: 1000px; margin-top: 0;">
+                <h2>Attendance Portal</h2>
+                <p class="settings-desc">Mark daily attendance for all registered students.</p>
+                
+                <div style="margin-top: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 16px;">
+                    <label for="attendanceDate" style="font-weight: 600; color: var(--text-secondary);">Select Date:</label>
+                    <input type="date" id="attendanceDate" style="padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: #0b0c10; color: white;">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>REG. NO.</th>
+                                <th>STUDENT NAME</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-top: 24px; text-align: right;">
+                    <button class="btn btn-primary" id="saveAttendanceBtn"><i class="fa-solid fa-save"></i> Save Attendance</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MESSAGES VIEW -->
+        <section id="view-messages" class="view-section" style="display: none;">
+            <div class="settings-card" style="max-width: 1000px; margin-top: 0; padding: 24px;">
+                <h2 style="margin-bottom: 24px;">Student Messages</h2>
+                <div class="messages-layout">
+                    <div class="messages-sidebar">
+                        <div class="messages-sidebar-header">Conversations</div>
+                        <div class="thread-list" id="staffThreadList">
+                            <!-- Threads loaded by JS -->
+                        </div>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header">
+                            <i class="fa-solid fa-user"></i>
+                            <h3 id="staffChatHeaderName" style="font-size: 16px; font-weight: 600;">Select a student</h3>
+                        </div>
+                        <div class="chat-messages" id="staffChatMessages">
+                            <div style="margin: auto; color: var(--text-secondary); text-align: center;">Pick a conversation to start messaging</div>
+                        </div>
+                        <div class="chat-input-area" id="staffChatInputArea" style="display: none;">
+                            <input type="text" id="staffChatMessageInput" placeholder="Type a message..." autocomplete="off">
+                            <button class="btn btn-primary" id="staffSendMsgBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENTS VIEW (Also visible in Dashboard) -->
+        <section id="view-students" class="view-section">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, major...">
+                </div>
+
+                <div class="top-controls">
+                    <div class="dropdown">
+                        <select id="filterMajor">
+                            <option value="all">All Majors</option>
+                            <option value="computer">Computer</option>
+                            <option value="science">Science</option>
+                        </select>
+                    </div>
+                    <div class="dropdown">
+                        <select id="sortField">
+                            <option value="regNo">Sort: Reg. No.</option>
+                            <option value="name">Sort: Name</option>
+                            <option value="gpa">Sort: GPA</option>
+                        </select>
+                    </div>
+                    <div class="dropdown">
+                        <select id="sortOrder">
+                            <option value="asc">↑ Asc</option>
+                            <option value="desc">↓ Desc</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addStudentBtn"><i class="fa-solid fa-plus"></i> Add Student</button>
+                </div>
+            </header>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>REG. NO. <i class="fa-solid fa-caret-up sort-arrow"></i></th>
+                            <th>FIRST NAME</th>
+                            <th>LAST NAME</th>
+                            <th>MAJOR</th>
+                            <th>PHONE</th>
+                            <th>GPA</th>
+                            <th>DOB</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Data will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-footer">
+                <span class="showing-text" id="showingText">Showing 0 students</span>
+                <div class="pagination">
+                    <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Modal (Hidden by default) -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Student</h3>
+                <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label>REGISTER NUMBER</label>
+                        <input type="text" id="formRegNo" placeholder="e.g. 54321" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>FIRST NAME</label>
+                            <input type="text" id="formFirstName" placeholder="Aisha" required>
+                        </div>
+                        <div class="form-group">
+                            <label>LAST NAME</label>
+                            <input type="text" id="formLastName" placeholder="Patel" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>MAJOR / PROGRAM</label>
+                        <input type="text" id="formMajor" placeholder="Computer Science" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>PHONE NUMBER</label>
+                            <input type="text" id="formPhone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label>GPA</label>
+                            <input type="number" step="0.01" id="formGpa" placeholder="8.50" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>DATE OF BIRTH</label>
+                        <input type="date" id="formDob" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

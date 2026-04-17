@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Performance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/extra.css">
+    <style>
+        .portal-main {
+            padding: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .welcome-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .welcome-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .welcome-title i {
+            color: var(--primary-color);
+            background: rgba(56, 226, 157, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .welcome-title h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .percentile-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .percentile-value {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .percentile-label {
+            color: var(--text-secondary);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .performance-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .performance-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .performance-header p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .gpa-cards {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .gpa-card {
+            flex: 1;
+            background-color: #0b0c10;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .gpa-card-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .gpa-card-value {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .gpa-card-value.highlight {
+            color: var(--primary-color);
+        }
+
+        .insight-box {
+            background-color: rgba(59, 50, 89, 0.3);
+            border: 1px solid rgba(99, 85, 150, 0.5);
+            border-radius: 8px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .insight-box i {
+            color: #907cf5;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+        .insight-text h4 {
+            color: #907cf5;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .insight-text p {
+            color: var(--text-primary);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .insight-text strong {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>StudentMS</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active" id="nav-performance"><a href="#" class="nav-link"><i class="fa-solid fa-chart-bar"></i> My Performance</a></li>
+                <li id="nav-messages"><a href="#" class="nav-link"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li id="nav-announcements"><a href="#" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                <li id="nav-attendance"><a href="#" class="nav-link"><i class="fa-solid fa-check-to-slot"></i> Attendance</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="logout-link" id="studentLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            <div class="user-profile">
+                <div class="avatar" id="studentInitials">ST</div>
+                <div class="user-info">
+                    <span class="user-name" id="studentName">Student Name</span>
+                    <span class="user-role" id="studentRegNoLabel">RegNo: ----</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- PERFORMANCE VIEW -->
+        <section id="view-performance" class="view-section" style="display: block;">
+            <div class="portal-main">
+            
+            <div class="welcome-card">
+                <div class="welcome-title">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h2>Welcome to your Student Portal</h2>
+                </div>
+                <div class="percentile-badge">
+                    <div class="percentile-value" id="percentileValue">Top 0%</div>
+                    <div class="percentile-label">BATCH PERCENTILE</div>
+                </div>
+            </div>
+
+            <div class="performance-section">
+                <div class="performance-header">
+                    <h3>Academic Performance</h3>
+                    <p>Review your GPA against your peers and class average.</p>
+                </div>
+
+                <div class="gpa-cards">
+                    <div class="gpa-card">
+                        <div class="gpa-card-label">MY GPA</div>
+                        <div class="gpa-card-value highlight" id="myGpaVal">0.00</div>
+                    </div>
+                    <div class="gpa-card">
+                        <div class="gpa-card-label">CLASS AVERAGE</div>
+                        <div class="gpa-card-value" id="classAvgVal">0.00</div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div class="insight-text">
+                        <h4>Performance Insight</h4>
+                        <p id="insightMessage">Calculating your performance insights...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS VIEW -->
+        <section id="view-announcements" class="view-section" style="display: none;">
+            <div class="portal-main">
+                <div class="welcome-card">
+                    <div class="welcome-title">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <h2>College Announcements</h2>
+                    </div>
+                </div>
+                <div class="performance-section" style="min-height: 400px;">
+                    <div id="announcementListStudent" style="display: flex; flex-direction: column; gap: 16px;">
+                        <p style="color: var(--text-secondary);">Loading announcements...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MESSAGES VIEW -->
+        <section id="view-messages" class="view-section" style="display: none;">
+            <div class="portal-main">
+                <div class="welcome-card">
+                    <div class="welcome-title">
+                        <i class="fa-solid fa-envelope"></i>
+                        <h2>Direct Messages with Staff</h2>
+                    </div>
+                </div>
+                <div class="chat-window" style="height: 500px;">
+                    <div class="chat-messages" id="studentChatMessages">
+                        <!-- Messages loaded by JS -->
+                    </div>
+                    <form class="chat-input-area" id="studentChatForm">
+                        <input type="text" id="studentChatMessageInput" placeholder="Type a message to administration..." autocomplete="off" required>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE VIEW -->
+        <section id="view-attendance" class="view-section" style="display: none;">
+            <div class="portal-main">
+                <div class="welcome-card">
+                    <div class="welcome-title">
+                        <i class="fa-solid fa-check-to-slot"></i>
+                        <h2>My Attendance</h2>
+                    </div>
+                </div>
+                
+                <div class="gpa-cards" style="margin-bottom: 24px;">
+                    <div class="gpa-card">
+                        <div class="gpa-card-label">OVERALL ATTENDANCE %</div>
+                        <div class="gpa-card-value highlight" id="attendancePercentVal">0%</div>
+                    </div>
+                </div>
+
+                <div class="performance-section" style="min-height: 300px;">
+                    <h3 style="margin-bottom: 16px; font-weight: 600;">Recent Records</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentAttendanceTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/student.js"></script>
+</body>
+</html>
